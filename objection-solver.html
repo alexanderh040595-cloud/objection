@@ -1,0 +1,1821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="The ultimate whole life insurance sales objection solver. Handle every client objection — including 'term is cheaper' and 'Dave Ramsey says…' — with proven, word-for-word scripts. Built for agents who close whole life policies." />
+  <meta name="keywords" content="life insurance objections, sales objection handling, insurance agent scripts, how to sell life insurance, overcome objections life insurance" />
+  <meta name="author" content="ObjectionPro" />
+  <meta property="og:title" content="ObjectionPro – Life Insurance Objection Solver" />
+  <meta property="og:description" content="Word-for-word scripts for every life insurance objection. Never lose a sale again." />
+  <meta property="og:type" content="website" />
+  <title>ObjectionPro – Life Insurance Objection Solver for Agents</title>
+
+  <!-- Google Fonts: Playfair Display + DM Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ObjectionPro",
+    "description": "Life insurance sales objection solver with AI-powered script generation for insurance agents.",
+    "applicationCategory": "BusinessApplication",
+    "audience": { "@type": "Audience", "audienceType": "Insurance Sales Agents" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+
+  <style>
+    /* ==============================================
+       CSS VARIABLES & RESET
+    ============================================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --blue:        #1742C8;
+      --blue-mid:    #2855E0;
+      --blue-light:  #5B7EFF;
+      --blue-pale:   #EEF2FF;
+      --bone:        #F4EFE4;
+      --bone-mid:    #E8E0CC;
+      --bone-dark:   #D4C9B0;
+      --ink:         #0D1426;
+      --ink-mid:     #2C3554;
+      --ink-soft:    #5A6280;
+      --white:       #FFFFFF;
+      --success:     #059669;
+      --warn:        #D97706;
+
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body:    'DM Sans', sans-serif;
+
+      --radius-sm:  8px;
+      --radius:     14px;
+      --radius-lg:  22px;
+      --shadow:     0 4px 28px rgba(23,66,200,0.10);
+      --shadow-lg:  0 16px 56px rgba(23,66,200,0.16);
+      --transition: 0.26s cubic-bezier(0.4,0,0.2,1);
+      --max-w:      1180px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      background: var(--white);
+      color: var(--ink);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+    a   { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--ff-body); }
+
+    /* ==============================================
+       UTILITIES
+    ============================================== */
+    .wrap { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-pale);
+      padding: 5px 14px;
+      border-radius: 40px;
+      margin-bottom: 18px;
+    }
+    .eyebrow-bone {
+      background: var(--bone);
+      color: var(--ink-mid);
+    }
+
+    .display {
+      font-family: var(--ff-display);
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .display em { font-style: italic; color: var(--blue); }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 560px;
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      border: 2px solid transparent;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .btn-blue {
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 4px 20px rgba(23,66,200,0.30);
+    }
+    .btn-blue:hover { background: var(--blue-mid); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(23,66,200,0.38); }
+    .btn-outline {
+      background: transparent;
+      color: var(--blue);
+      border-color: var(--blue);
+    }
+    .btn-outline:hover { background: var(--blue); color: white; }
+    .btn-bone {
+      background: var(--bone);
+      color: var(--ink-mid);
+    }
+    .btn-bone:hover { background: var(--bone-mid); transform: translateY(-2px); }
+
+    /* ==============================================
+       REVEAL ANIMATIONS
+    ============================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.10s; }
+    .reveal-delay-2 { transition-delay: 0.20s; }
+    .reveal-delay-3 { transition-delay: 0.30s; }
+    .reveal-delay-4 { transition-delay: 0.40s; }
+
+    /* ==============================================
+       NAVBAR
+    ============================================== */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(23,66,200,0.07);
+      transition: box-shadow var(--transition);
+    }
+    #nav.scrolled { box-shadow: var(--shadow); }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--ff-display);
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .logo-mark {
+      width: 36px; height: 36px;
+      background: var(--blue);
+      border-radius: 10px;
+      display: grid; place-items: center;
+    }
+    .logo-mark svg { width: 20px; height: 20px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; }
+    .logo em { color: var(--blue); font-style: normal; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink-mid);
+      transition: color var(--transition);
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0;
+      width: 0; height: 2px;
+      background: var(--blue);
+      border-radius: 2px;
+      transition: width var(--transition);
+    }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 6px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px; height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 68px; left: 0; right: 0;
+      background: white;
+      padding: 20px 24px 28px;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 998;
+      border-bottom: 1px solid var(--bone-mid);
+      box-shadow: var(--shadow-lg);
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--ink-mid);
+      border-bottom: 1px solid var(--bone);
+      padding-bottom: 12px;
+    }
+
+    /* ==============================================
+       HERO
+    ============================================== */
+    #hero {
+      padding: 130px 0 80px;
+      background: var(--bone);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Diagonal background split */
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 48%;
+      height: 100%;
+      background: linear-gradient(145deg, var(--blue-pale) 0%, #dce5ff 100%);
+      clip-path: polygon(12% 0%, 100% 0%, 100% 100%, 0% 100%);
+      z-index: 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--blue);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 40px;
+      margin-bottom: 22px;
+    }
+    .hero-tag .pulse {
+      width: 7px; height: 7px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulseGreen 2s infinite;
+    }
+    @keyframes pulseGreen {
+      0%,100% { box-shadow: 0 0 0 0 rgba(74,222,128,0.5); }
+      50%      { box-shadow: 0 0 0 6px rgba(74,222,128,0); }
+    }
+
+    .hero-title {
+      font-family: var(--ff-display);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.12;
+      margin-bottom: 20px;
+    }
+    .hero-title .line-blue { color: var(--blue); font-style: italic; }
+
+    .hero-desc {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 460px;
+      margin-bottom: 34px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 44px; }
+
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .proof-avatars {
+      display: flex;
+    }
+    .proof-avatars span {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 2px solid white;
+      background: var(--blue);
+      color: white;
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: grid; place-items: center;
+      margin-left: -10px;
+    }
+    .proof-avatars span:first-child { margin-left: 0; }
+    .proof-text { font-size: 0.82rem; color: var(--ink-soft); line-height: 1.4; }
+    .proof-text strong { color: var(--ink); }
+
+    /* Hero Right: Objection Cards Stack */
+    .hero-visual { position: relative; height: 420px; }
+
+    .objection-preview {
+      position: absolute;
+      background: white;
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+      width: 310px;
+      border-left: 4px solid var(--blue);
+      transition: var(--transition);
+    }
+    .objection-preview:nth-child(1) { top: 0; left: 20px; animation: floatA 5s ease-in-out infinite; }
+    .objection-preview:nth-child(2) { top: 130px; right: 0; animation: floatB 5.5s ease-in-out infinite; border-left-color: var(--warn); }
+    .objection-preview:nth-child(3) { bottom: 30px; left: 40px; animation: floatC 4.5s ease-in-out infinite; border-left-color: var(--success); }
+
+    @keyframes floatA { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes floatB { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+    @keyframes floatC { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+    .prev-obj { font-size: 0.75rem; font-weight: 700; color: var(--ink-soft); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px; }
+    .prev-quote { font-size: 0.88rem; font-style: italic; color: var(--ink); margin-bottom: 10px; }
+    .prev-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .badge-blue { background: var(--blue-pale); color: var(--blue); }
+    .badge-warn { background: #fef3c7; color: var(--warn); }
+    .badge-green { background: #d1fae5; color: var(--success); }
+
+    /* ==============================================
+       STATS BAR
+    ============================================== */
+    #stats {
+      background: var(--blue);
+      padding: 30px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      text-align: center;
+    }
+    .stat-item {
+      padding: 10px 20px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: var(--ff-display);
+      font-size: 2rem;
+      font-weight: 900;
+      color: white;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+    /* ==============================================
+       OBJECTION LIBRARY
+    ============================================== */
+    #objections { padding: 100px 0; background: white; }
+
+    .obj-header { text-align: center; margin-bottom: 54px; }
+    .obj-header .section-sub { margin: 0 auto; text-align: center; }
+
+    /* Filter tabs */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 48px;
+    }
+    .filter-btn {
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1.5px solid var(--bone-mid);
+      background: var(--white);
+      color: var(--ink-soft);
+      transition: var(--transition);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--blue);
+      color: white;
+      border-color: var(--blue);
+      box-shadow: 0 4px 14px rgba(23,66,200,0.25);
+    }
+
+    /* Objection cards */
+    .obj-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .obj-card {
+      border-radius: var(--radius);
+      border: 1.5px solid var(--bone-mid);
+      overflow: hidden;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .obj-card:hover {
+      border-color: rgba(23,66,200,0.25);
+      box-shadow: var(--shadow-lg);
+      transform: translateY(-5px);
+    }
+    .obj-card[data-expanded="true"] {
+      border-color: var(--blue);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .obj-head {
+      padding: 22px 24px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      background: var(--bone);
+    }
+    .obj-icon {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: white;
+      display: grid; place-items: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .obj-meta h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .obj-meta .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 20px;
+    }
+    .tag-price   { background: #fef3c7; color: #92400e; }
+    .tag-trust   { background: #dbeafe; color: #1e40af; }
+    .tag-delay   { background: #f3e8ff; color: #6b21a8; }
+    .tag-need    { background: #dcfce7; color: #14532d; }
+    .tag-product { background: #ffedd5; color: #9a3412; }
+    .tag-family  { background: #fce7f3; color: #9d174d; }
+
+    /* Objection body (expand/collapse) */
+    .obj-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.45s cubic-bezier(0.4,0,0.2,1), padding 0.3s ease;
+    }
+    .obj-body.open { max-height: 600px; padding: 24px; }
+
+    .client-says {
+      font-style: italic;
+      color: var(--ink-soft);
+      font-size: 0.88rem;
+      background: var(--bone);
+      border-left: 3px solid var(--bone-dark);
+      padding: 10px 14px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      margin-bottom: 18px;
+    }
+    .response-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .script-block {
+      background: var(--blue-pale);
+      border-left: 3px solid var(--blue);
+      padding: 14px 16px;
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.88rem;
+      line-height: 1.72;
+      color: var(--ink);
+      margin-bottom: 16px;
+    }
+    .script-block strong { color: var(--blue); }
+
+    .tip-block {
+      background: #fff8ed;
+      border: 1px solid #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 0.82rem;
+      color: #78350f;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+    .tip-block::before { content: '💡'; flex-shrink: 0; }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      padding: 8px 16px;
+      border: 1.5px solid var(--bone-mid);
+      border-radius: 40px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: white;
+      color: var(--ink-soft);
+      transition: var(--transition);
+    }
+    .copy-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .copy-btn.copied { background: var(--blue); color: white; border-color: var(--blue); }
+
+    .toggle-btn {
+      width: 100%;
+      padding: 12px 24px;
+      background: none;
+      border: none;
+      border-top: 1px solid var(--bone-mid);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background var(--transition);
+    }
+    .toggle-btn:hover { background: var(--bone); }
+    .toggle-icon { transition: transform 0.3s; display: inline-block; }
+    .obj-card[data-expanded="true"] .toggle-icon { transform: rotate(180deg); }
+
+    /* ==============================================
+       AI OBJECTION SOLVER
+    ============================================== */
+    #ai-solver {
+      padding: 100px 0;
+      background: var(--ink);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative mesh background */
+    #ai-solver::before {
+      content: '';
+      position: absolute;
+      top: -200px; left: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(23,66,200,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    #ai-solver::after {
+      content: '';
+      position: absolute;
+      bottom: -200px; right: -150px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(91,126,255,0.20) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .ai-inner { position: relative; z-index: 1; }
+
+    .ai-header { text-align: center; margin-bottom: 52px; }
+    .ai-header .display { color: white; }
+    .ai-header .display em { color: var(--blue-light); }
+    .ai-header .section-sub { color: rgba(255,255,255,0.6); margin: 14px auto 0; }
+
+    /* AI Chat Interface */
+    .ai-console {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.40);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Console header bar */
+    .console-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      background: rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .dot-wrap { display: flex; gap: 6px; }
+    .dot-wrap span {
+      width: 11px; height: 11px;
+      border-radius: 50%;
+    }
+    .dot-wrap span:nth-child(1) { background: #ff5f57; }
+    .dot-wrap span:nth-child(2) { background: #ffbc2e; }
+    .dot-wrap span:nth-child(3) { background: #28c840; }
+    .console-title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.6);
+      margin: 0 auto;
+    }
+    .ai-badge {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #4ade80;
+      background: rgba(74,222,128,0.12);
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+    .ai-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulseGreen 2s infinite;
+    }
+
+    /* Chat messages area */
+    .chat-messages {
+      padding: 28px 28px 16px;
+      min-height: 220px;
+      max-height: 440px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.15) transparent;
+    }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+    .chat-msg {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      animation: msgIn 0.35s ease;
+    }
+    @keyframes msgIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .msg-avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .msg-avatar.ai   { background: var(--blue); color: white; font-size: 0.7rem; }
+    .msg-avatar.user { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
+
+    .msg-bubble {
+      padding: 12px 16px;
+      border-radius: 0 var(--radius) var(--radius) var(--radius);
+      font-size: 0.88rem;
+      line-height: 1.7;
+      max-width: 90%;
+    }
+    .msg-bubble.ai {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.88);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .msg-bubble.user {
+      background: var(--blue);
+      color: white;
+      border-radius: var(--radius) 0 var(--radius) var(--radius);
+      margin-left: auto;
+    }
+    .chat-msg.user { flex-direction: row-reverse; }
+    .msg-bubble strong { color: var(--blue-light); }
+    .msg-bubble ul { margin: 8px 0 0 16px; }
+    .msg-bubble ul li { margin-bottom: 6px; }
+
+    /* Typing indicator */
+    .typing-indicator {
+      display: none;
+      align-items: center;
+      gap: 12px;
+      padding: 0 28px 16px;
+    }
+    .typing-indicator.show { display: flex; }
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+    }
+    .typing-dots span {
+      width: 7px; height: 7px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+      animation: typingBounce 1.3s infinite;
+    }
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.30s; }
+    @keyframes typingBounce {
+      0%,60%,100% { transform: translateY(0); opacity: 0.4; }
+      30%          { transform: translateY(-6px); opacity: 1; }
+    }
+    .typing-text { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+    /* Input row */
+    .console-input {
+      padding: 16px 20px;
+      background: rgba(255,255,255,0.04);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      gap: 10px;
+      align-items: flex-end;
+    }
+    .ai-textarea {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-family: var(--ff-body);
+      font-size: 0.88rem;
+      color: white;
+      resize: none;
+      min-height: 46px;
+      max-height: 120px;
+      transition: border-color var(--transition), background var(--transition);
+      line-height: 1.5;
+      outline: none;
+    }
+    .ai-textarea::placeholder { color: rgba(255,255,255,0.35); }
+    .ai-textarea:focus { border-color: rgba(91,126,255,0.6); background: rgba(255,255,255,0.10); }
+
+    .send-btn {
+      width: 46px; height: 46px;
+      border-radius: 12px;
+      background: var(--blue);
+      border: none;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .send-btn:hover { background: var(--blue-mid); transform: scale(1.05); }
+    .send-btn:disabled { opacity: 0.5; pointer-events: none; }
+    .send-btn svg { width: 18px; height: 18px; fill: none; stroke: white; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Quick prompts */
+    .quick-prompts {
+      padding: 0 20px 16px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .qp-btn {
+      padding: 6px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: none;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.75rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .qp-btn:hover { border-color: var(--blue-light); color: var(--blue-light); background: rgba(91,126,255,0.10); }
+
+    /* ==============================================
+       CLOSING TECHNIQUES
+    ============================================== */
+    #techniques { padding: 100px 0; background: var(--bone); }
+    .tech-header { text-align: center; margin-bottom: 56px; }
+    .tech-header .section-sub { margin: 0 auto; }
+
+    .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .tech-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      border: 1.5px solid var(--bone-mid);
+      transition: var(--transition);
+    }
+    .tech-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); border-color: rgba(23,66,200,0.20); }
+    .tech-number {
+      font-family: var(--ff-display);
+      font-size: 2.8rem;
+      font-weight: 900;
+      color: var(--blue-pale);
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    .tech-card h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 8px; }
+    .tech-card p { font-size: 0.88rem; color: var(--ink-soft); margin-bottom: 14px; }
+    .tech-script {
+      font-style: italic;
+      font-size: 0.85rem;
+      color: var(--blue);
+      background: var(--blue-pale);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border-left: 3px solid var(--blue);
+    }
+
+    /* ==============================================
+       CTA SECTION
+    ============================================== */
+    #cta {
+      padding: 90px 0;
+      background: linear-gradient(135deg, var(--blue) 0%, #0f2fa0 100%);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    #cta::before {
+      content: '';
+      position: absolute;
+      top: -100px; left: 50%;
+      transform: translateX(-50%);
+      width: 700px; height: 400px;
+      background: rgba(255,255,255,0.04);
+      border-radius: 50%;
+    }
+    .cta-inner { position: relative; z-index: 1; }
+    .cta-inner h2 {
+      font-family: var(--ff-display);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: white;
+      margin-bottom: 14px;
+    }
+    .cta-inner p { color: rgba(255,255,255,0.72); font-size: 1.05rem; margin-bottom: 34px; }
+    .cta-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+
+    /* ==============================================
+       FOOTER
+    ============================================== */
+    footer {
+      background: var(--ink);
+      color: rgba(255,255,255,0.55);
+      padding: 64px 0 28px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 52px;
+    }
+    .footer-brand .logo { color: white; margin-bottom: 14px; }
+    .footer-brand .logo em { color: var(--blue-light); }
+    .footer-brand p { font-size: 0.85rem; line-height: 1.7; max-width: 260px; }
+    .footer-col h5 {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: white;
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col li a { font-size: 0.85rem; transition: color var(--transition); }
+    .footer-col li a:hover { color: white; }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    /* Back to top */
+    #btt {
+      position: fixed;
+      bottom: 26px; right: 26px;
+      width: 42px; height: 42px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 1rem;
+      display: grid; place-items: center;
+      box-shadow: var(--shadow);
+      opacity: 0; pointer-events: none;
+      transition: var(--transition);
+      z-index: 900;
+    }
+    #btt.show { opacity: 1; pointer-events: auto; }
+    #btt:hover { background: var(--blue-mid); transform: translateY(-2px); }
+
+    /* ==============================================
+       RESPONSIVE
+    ============================================== */
+    @media (max-width: 1024px) {
+      .obj-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links, .nav-right { display: none; }
+      .hamburger { display: flex; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      #hero::after { display: none; }
+      #hero { background: linear-gradient(135deg, var(--bone) 0%, var(--blue-pale) 100%); }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .stat-item:nth-child(2) { border-right: none; }
+      .tech-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .obj-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; }
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ============================================================
+     NAVBAR
+============================================================ -->
+<header id="nav" role="banner">
+  <div class="wrap">
+    <nav class="nav-wrap" aria-label="Main navigation">
+
+      <a href="#hero" class="logo" aria-label="ObjectionPro Home">
+        <div class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        Objection<em>Pro</em>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#objections">Objection Library</a></li>
+        <li><a href="#ai-solver">AI Solver</a></li>
+        <li><a href="#techniques">Closing Techniques</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a href="#ai-solver" class="btn btn-outline" style="padding:9px 20px;">Try AI Solver</a>
+        <a href="#objections" class="btn btn-blue" style="padding:9px 20px;">Browse Scripts</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+    </nav>
+  </div>
+</header>
+
+<!-- Mobile nav -->
+<div class="mobile-nav" id="mobileNav" role="navigation" aria-label="Mobile navigation">
+  <a href="#objections" class="mob-link">Objection Library</a>
+  <a href="#ai-solver" class="mob-link">AI Solver</a>
+  <a href="#techniques" class="mob-link">Closing Techniques</a>
+  <a href="#ai-solver" class="btn btn-blue" style="text-align:center;">Try AI Solver Free</a>
+</div>
+
+<main>
+
+<!-- ============================================================
+     HERO
+============================================================ -->
+<section id="hero" aria-labelledby="hero-heading">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <!-- Left: Copy -->
+      <div>
+        <div class="hero-tag">
+          <span class="pulse"></span>
+          AI-Powered · Always Current
+        </div>
+        <h1 class="hero-title" id="hero-heading">
+          Handle Every<br>Objection with<br><span class="line-blue">Confidence.</span>
+        </h1>
+        <p class="hero-desc">
+          The ultimate whole life insurance objection library and AI solver for agents. Word-for-word scripts to overcome every objection — from "term is cheaper" to "Dave Ramsey says…" — and close more whole life policies.
+        </p>
+        <div class="hero-actions">
+          <a href="#ai-solver" class="btn btn-blue">✨ Try the AI Solver</a>
+          <a href="#objections" class="btn btn-outline">Browse All Scripts</a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-avatars" aria-hidden="true">
+            <span>JR</span><span>TK</span><span>AL</span><span>SM</span><span>+</span>
+          </div>
+          <p class="proof-text"><strong>4,200+ agents</strong> use ObjectionPro<br>to close more policies every week</p>
+        </div>
+      </div>
+
+      <!-- Right: Preview Cards -->
+      <div class="hero-visual" aria-hidden="true">
+        <div class="objection-preview">
+          <div class="prev-obj">Objection #8</div>
+          <div class="prev-quote">"Isn't term insurance way cheaper?"</div>
+          <div class="prev-badge badge-warn">💎 Whole Life Objection</div>
+        </div>
+        <div class="objection-preview">
+          <div class="prev-obj">Objection #10</div>
+          <div class="prev-quote">"I heard whole life is a scam — I'll just invest."</div>
+          <div class="prev-badge badge-blue">📈 Product Objection</div>
+        </div>
+        <div class="objection-preview">
+          <div class="prev-obj">Objection #3</div>
+          <div class="prev-quote">"I'm young and healthy — I don't need this yet."</div>
+          <div class="prev-badge badge-green">✅ Need Objection</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS BAR
+============================================================ -->
+<div id="stats" role="complementary" aria-label="Platform statistics">
+  <div class="wrap">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Common Objections Covered</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4,200+</div>
+        <div class="stat-label">Agents Using This Tool</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">87%</div>
+        <div class="stat-label">Agents Report Better Close Rate</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">AI-Generated Custom Responses</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     OBJECTION LIBRARY
+============================================================ -->
+<section id="objections" aria-labelledby="objections-heading">
+  <div class="wrap">
+
+    <header class="obj-header reveal">
+      <span class="eyebrow">📚 Objection Library</span>
+      <h2 class="display" id="objections-heading">Word-for-Word <em>Scripts</em><br>That Actually Close</h2>
+      <p class="section-sub">Click any objection to reveal a proven response script + pro tip. Filter by category to find exactly what you need.</p>
+    </header>
+
+    <div class="filter-bar reveal reveal-delay-1" role="group" aria-label="Filter objections by category">
+      <button class="filter-btn active" data-filter="all">All Objections</button>
+      <button class="filter-btn" data-filter="price">💰 Price</button>
+      <button class="filter-btn" data-filter="delay">⏳ Delay</button>
+      <button class="filter-btn" data-filter="trust">🤝 Trust</button>
+      <button class="filter-btn" data-filter="need">❓ Need</button>
+      <button class="filter-btn" data-filter="product">📋 Product</button>
+      <button class="filter-btn" data-filter="family">👨‍👩‍👧 Family</button>
+    </div>
+
+    <div class="obj-grid" id="objGrid">
+
+      <!-- Card 1: Price -->
+      <article class="obj-card reveal" data-category="price" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">💰</div>
+          <div class="obj-meta">
+            <h3>"I can't afford life insurance right now."</h3>
+            <span class="tag tag-price">💰 Price</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"It's just too expensive for our budget right now."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-1">
+            "I completely understand — and that's actually why so many families I work with are glad they called me. <strong>The most common policy I place for a family like yours runs about the same as a streaming service.</strong> But here's the real question: if something happened to you tomorrow, could your family cover the mortgage, childcare, and everyday expenses without your income? The cost of not having coverage is far greater than the cost of having it. Can we look at what fits your budget today?"
+          </div>
+          <div class="tip-block">Follow-up by presenting the lowest-cost term option first. Anchoring to a small monthly number ($18–$30/mo) reframes "expensive" immediately.</div>
+          <button class="copy-btn" data-target="script-1">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 2: Delay -->
+      <article class="obj-card reveal reveal-delay-1" data-category="delay" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">⏳</div>
+          <div class="obj-meta">
+            <h3>"I need to think about it."</h3>
+            <span class="tag tag-delay">⏳ Delay</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"Let me just think it over and get back to you."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-2">
+            "Of course — this is an important decision. <strong>Can I ask, is there a specific concern holding you back, or is it mainly about timing?</strong> The reason I ask is that life insurance is the one financial product where you can't go back and buy it after you need it. Every day you're uninsured is a day your family has no safety net. I want to make sure I haven't left a question unanswered. What would make you feel confident enough to move forward today?"
+          </div>
+          <div class="tip-block">Isolate the real objection — "I need to think about it" almost always hides a price or trust concern. The follow-up question is your most powerful tool here.</div>
+          <button class="copy-btn" data-target="script-2">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 3: Need -->
+      <article class="obj-card reveal reveal-delay-2" data-category="need" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">🧑</div>
+          <div class="obj-meta">
+            <h3>"I'm young and healthy — I don't need this yet."</h3>
+            <span class="tag tag-need">❓ Need</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"I'm only 28. I'll worry about this stuff when I'm older."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-3">
+            "That's exactly why <strong>right now is the best possible time to lock this in.</strong> Being young and healthy means you qualify for the lowest rates you'll ever see — rates that are locked in for the entire term. If you wait until 40 or 50, the same coverage could cost three times more. And if your health changes — even something minor — you could be declined or rated. Today, you have all the leverage. Would it make sense to lock in your youth and health now before anything changes?"
+          </div>
+          <div class="tip-block">Use premium comparison charts showing the cost at 28 vs 38 vs 48. Visual proof is dramatically more persuasive than verbal descriptions alone.</div>
+          <button class="copy-btn" data-target="script-3">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 4: Trust -->
+      <article class="obj-card reveal" data-category="trust" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">🤝</div>
+          <div class="obj-meta">
+            <h3>"I already have coverage through my job."</h3>
+            <span class="tag tag-trust">🤝 Trust</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"My employer gives me life insurance, so I think I'm covered."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-4">
+            "Group employer coverage is a great perk — and it's a good start. <strong>But here's what most people don't realize: group policies are typically only 1–2x your salary, which experts say should be 10–12x.</strong> More importantly, the moment you leave that job — voluntarily or not — that coverage disappears. You're essentially renting coverage you don't own. A personal policy travels with you no matter what happens. Can we see if there's a gap worth filling?"
+          </div>
+          <div class="tip-block">Ask: "Do you know the exact death benefit on your group policy?" Most clients don't. The discovery process creates urgency naturally.</div>
+          <button class="copy-btn" data-target="script-4">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 5: Trust -->
+      <article class="obj-card reveal reveal-delay-1" data-category="trust" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">🛡️</div>
+          <div class="obj-meta">
+            <h3>"I don't trust insurance companies."</h3>
+            <span class="tag tag-trust">🤝 Trust</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"I've heard stories about insurance companies not paying out."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-5">
+            "That's a fair concern, and I respect you for raising it. <strong>Industry data shows that over 98% of all life insurance claims are paid out.</strong> The rare denials happen due to misrepresentation on the application — which is why I walk every client through every question carefully. I only represent carriers with an A+ AM Best financial rating, meaning they've been independently verified as financially strong. Would it help if I showed you the ratings and claim statistics for the carrier we're discussing?"
+          </div>
+          <div class="tip-block">Have AM Best rating sheets ready. Transparency and third-party validation immediately disarm skepticism. Never get defensive — get factual.</div>
+          <button class="copy-btn" data-target="script-5">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 6: Price -->
+      <article class="obj-card reveal reveal-delay-2" data-category="price" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">🔄</div>
+          <div class="obj-meta">
+            <h3>"I want to shop around for a better price."</h3>
+            <span class="tag tag-price">💰 Price</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"I'm going to get some other quotes before I commit."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-6">
+            "Absolutely — being a smart consumer makes total sense. <strong>And here's something that actually saves you time: I'm an independent broker, meaning I've already shopped across 30+ carriers on your behalf.</strong> What I've presented is already the best rate available at your health classification. If you'd like, I can show you the comparison sheet right now so you can see the market landscape. Shopping independently would just take you weeks to get back to the same conclusion. Does that seem worth your time?"
+          </div>
+          <div class="tip-block">Always have a carrier comparison grid ready. Being the agent who "already did the shopping" is a massive trust builder and time-saver for clients.</div>
+          <button class="copy-btn" data-target="script-6">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 7: Family -->
+      <article class="obj-card reveal" data-category="family" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">👫</div>
+          <div class="obj-meta">
+            <h3>"I need to talk to my spouse first."</h3>
+            <span class="tag tag-family">👨‍👩‍👧 Family</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"I never make financial decisions without my husband/wife."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-7">
+            "I love that — making financial decisions together is a sign of a strong partnership. <strong>That's actually exactly who this policy is designed to protect.</strong> Can we schedule a time for all three of us to meet — even just 20 minutes by phone? I'd love to make sure your spouse has all the information too. If they had any reservations, I'd want the chance to address them directly rather than have them as a barrier. When is a good time this week that works for both of you?"
+          </div>
+          <div class="tip-block">Never let the spouse become the invisible objection-holder. Get them in the room (or on the call) immediately. Always schedule the three-way conversation before leaving.</div>
+          <button class="copy-btn" data-target="script-7">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 8: Product -->
+      <article class="obj-card reveal reveal-delay-1" data-category="product" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">💎</div>
+          <div class="obj-meta">
+            <h3>"Isn't term insurance cheaper? Why pay more for whole life?"</h3>
+            <span class="tag tag-product">📋 Product</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"I've heard term is the smart buy. Why would I pay so much more?"</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-8">
+            "That's a great question — and the honest answer is that term is cheaper because <strong>97% of term policies never pay out a death benefit.</strong> You're essentially renting coverage that expires, with nothing to show for every dollar you paid. Whole life is permanent — it can never be cancelled, your premium never goes up, and it builds real cash value you can access while you're alive for retirement, emergencies, or even your kids' education. The question isn't which one costs less today — it's <strong>which one actually builds something for your family.</strong> Would you rather rent your protection or own it?"
+          </div>
+          <div class="tip-block">Lead with the term "lapse rate" statistic. When clients understand that term almost never pays out, the whole life premium starts to feel like the smarter long-term investment, not the expensive option.</div>
+          <button class="copy-btn" data-target="script-8">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 9: Need -->
+      <article class="obj-card reveal reveal-delay-2" data-category="need" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">📦</div>
+          <div class="obj-meta">
+            <h3>"I have enough savings — my family would be fine."</h3>
+            <span class="tag tag-need">❓ Need</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"We have a good amount saved up. They wouldn't need a payout."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-9">
+            "That's a strong financial position — most families aren't there. <strong>But here's the risk: savings cover today's expenses, not tomorrow's income.</strong> If you passed away, your family wouldn't just lose your savings — they'd lose 20–30 years of future earning power. Most people need 10–12x their income in coverage. Quick math: if you earn $80K/year, that's $800K–$1M in coverage needed. Does your savings bridge that gap completely? If there's any shortfall, life insurance is the most cost-effective way to fill it."
+          </div>
+          <div class="tip-block">Do the income replacement math live with the client. When they calculate their own coverage gap, the objection dissolves — they've convinced themselves.</div>
+          <button class="copy-btn" data-target="script-9">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+      <!-- Card 10: Whole Life Value -->
+      <article class="obj-card reveal" data-category="product" data-expanded="false">
+        <div class="obj-head">
+          <div class="obj-icon" aria-hidden="true">📈</div>
+          <div class="obj-meta">
+            <h3>"Whole life feels like a scam — I'd rather invest."</h3>
+            <span class="tag tag-product">📋 Product</span>
+          </div>
+        </div>
+        <div class="obj-body">
+          <div class="client-says">"I've heard Dave Ramsey say whole life is a ripoff. I'll just invest in a 401k."</div>
+          <div class="response-label">Your Response Script</div>
+          <div class="script-block" id="script-10">
+            "I respect that you've done your homework — and I get it, there's a lot of noise on this topic. <strong>Here's what those critics leave out:</strong> whole life cash value grows tax-deferred, can be borrowed against tax-free, is completely protected from creditors and market crashes, and is guaranteed to grow every single year — no exceptions. Your 401k can drop 40% in a bad year; your whole life policy cannot. Think of whole life as the <strong>guaranteed, unshakeable floor</strong> of your financial plan, not a replacement for investing. Can I show you how our clients use them together?"
+          </div>
+          <div class="tip-block">Reframe the comparison: it's not whole life vs. investing — it's whole life as the safe-money layer alongside market investments. The 3-bucket strategy (protection, safe growth, market growth) resonates strongly with financially-minded clients.</div>
+          <button class="copy-btn" data-target="script-10">📋 Copy Script</button>
+        </div>
+        <button class="toggle-btn" aria-label="Expand objection response">
+          See Script <span class="toggle-icon">▼</span>
+        </button>
+      </article>
+
+    </div><!-- /obj-grid -->
+  </div>
+</section>
+
+<!-- ============================================================
+     AI OBJECTION SOLVER
+============================================================ -->
+<section id="ai-solver" aria-labelledby="ai-heading">
+  <div class="wrap ai-inner">
+
+    <header class="ai-header reveal">
+      <span class="eyebrow" style="background:rgba(255,255,255,0.10); color:rgba(255,255,255,0.8);">✨ AI-Powered</span>
+      <h2 class="display" id="ai-heading">Got a <em>Custom Objection?</em><br>Ask the AI Solver.</h2>
+      <p class="section-sub">Type any objection your client just threw at you — word for word — and get an instant, professional rebuttal script tailored to that exact situation.</p>
+    </header>
+
+    <div class="ai-console reveal reveal-delay-1" role="main" aria-label="AI Objection Solver Chat Interface">
+
+      <!-- Console title bar -->
+      <div class="console-header">
+        <div class="dot-wrap" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="console-title">ObjectionPro AI Solver</div>
+        <div class="ai-badge">AI Online</div>
+      </div>
+
+      <!-- Messages -->
+      <div class="chat-messages" id="chatMessages" aria-live="polite" aria-label="Conversation">
+        <div class="chat-msg ai">
+          <div class="msg-avatar ai" aria-hidden="true">AI</div>
+          <div class="msg-bubble ai">
+            👋 Hi! I'm your ObjectionPro AI — specialized in <strong>whole life insurance objection handling</strong>. Tell me exactly what your client just said, and I'll give you a field-ready rebuttal script that steers the conversation toward a whole life policy.<br><br>
+            Try one of the quick prompts below, or type any objection — including the classic <em>"term is cheaper"</em> and <em>"Dave Ramsey says…"</em> ones.
+          </div>
+        </div>
+      </div>
+
+      <!-- Typing indicator -->
+      <div class="typing-indicator" id="typingIndicator" aria-hidden="true">
+        <div class="msg-avatar ai" style="width:32px;height:32px;border-radius:50%;background:var(--blue);color:white;display:grid;place-items:center;font-size:0.7rem;font-weight:700;flex-shrink:0;">AI</div>
+        <div class="typing-dots"><span></span><span></span><span></span></div>
+        <span class="typing-text">Crafting your response script…</span>
+      </div>
+
+      <!-- Quick prompt chips -->
+      <div class="quick-prompts" aria-label="Quick example objections">
+        <button class="qp-btn" data-prompt="My client said: 'Term is so much cheaper, why would I pay for whole life?'">Term is cheaper</button>
+        <button class="qp-btn" data-prompt="My client said: 'I heard Dave Ramsey say whole life is a ripoff and I should buy term and invest the difference.'">Dave Ramsey objection</button>
+        <button class="qp-btn" data-prompt="My client said: 'I don't want something permanent — what if I only need coverage for 20 years?'">Only needs 20 years</button>
+        <button class="qp-btn" data-prompt="My client said: 'The cash value growth seems really slow compared to stocks.'">Slow cash value growth</button>
+        <button class="qp-btn" data-prompt="My client said: 'I was declined for life insurance before, so I assume I won't qualify.'">Was declined before</button>
+      </div>
+
+      <!-- Input -->
+      <div class="console-input">
+        <textarea
+          class="ai-textarea"
+          id="aiInput"
+          placeholder="Type the exact objection your client said… e.g. 'My wife said we don't need it because we're renters.'"
+          aria-label="Enter client objection"
+          rows="1"
+        ></textarea>
+        <button class="send-btn" id="sendBtn" aria-label="Send to AI Solver">
+          <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        </button>
+      </div>
+
+    </div><!-- /ai-console -->
+
+  </div>
+</section>
+
+<!-- ============================================================
+     CLOSING TECHNIQUES
+============================================================ -->
+<section id="techniques" aria-labelledby="techniques-heading">
+  <div class="wrap">
+
+    <header class="tech-header reveal">
+      <span class="eyebrow eyebrow-bone">🎯 Whole Life Power Closes</span>
+      <h2 class="display" id="techniques-heading">Handle the Objection. <em>Own the Sale.</em></h2>
+      <p class="section-sub">After addressing their objection, seal the deal on a whole life policy with one of these field-tested closing techniques.</p>
+    </header>
+
+    <div class="tech-grid">
+
+      <div class="tech-card reveal">
+        <div class="tech-number">01</div>
+        <h4>The Asset Reframe Close</h4>
+        <p>Shift the client's mental model from "insurance expense" to "financial asset." Changes the entire conversation.</p>
+        <div class="tech-script">"Every premium you pay goes into an account that grows and belongs to you. This isn't a cost — it's a deposit into your family's financial future. Ready to open that account today?"</div>
+      </div>
+
+      <div class="tech-card reveal reveal-delay-1">
+        <div class="tech-number">02</div>
+        <h4>The Legacy Close</h4>
+        <p>Connect whole life to the client's desire to leave something meaningful behind. Deeply emotional and highly effective.</p>
+        <div class="tech-script">"Whole life lets you do something remarkable: create an inheritance for your children or grandchildren that's completely guaranteed — no market risk, no waiting. What would it mean to know that's already locked in?"</div>
+      </div>
+
+      <div class="tech-card reveal reveal-delay-2">
+        <div class="tech-number">03</div>
+        <h4>The Living Benefits Close</h4>
+        <p>Most clients don't know they can access their cash value while alive. This benefit often closes the sale on its own.</p>
+        <div class="tech-script">"Here's what most people don't realize: you don't have to die to use this policy. The cash value is yours to borrow against — tax-free — for retirement income, your kids' college, or any emergency. It's protection AND a financial tool in one."</div>
+      </div>
+
+      <div class="tech-card reveal reveal-delay-3">
+        <div class="tech-number">04</div>
+        <h4>The Urgency + Lock-In Close</h4>
+        <p>Whole life premiums are based on current age and health. Every month of delay costs more — forever.</p>
+        <div class="tech-script">"Your premium is calculated on your age today. The policy we're looking at locks this rate in permanently — it can never go up, ever. But if we wait even 30 days, your rate increases and stays higher for the entire lifetime of the policy. Shall we lock this in today?"</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     CTA
+============================================================ -->
+<section id="cta" aria-labelledby="cta-heading">
+  <div class="wrap">
+    <div class="cta-inner">
+      <h2 id="cta-heading">Stop Losing Whole Life Sales to Objections.</h2>
+      <p>Get instant scripts for every objection — from "term is cheaper" to "Dave Ramsey says…" — and close more whole life policies.</p>
+      <div class="cta-actions">
+        <a href="#ai-solver" class="btn" style="background:var(--bone); color:var(--ink-mid);">✨ Try the AI Solver Now</a>
+        <a href="#objections" class="btn" style="background:rgba(255,255,255,0.12); color:white; border:2px solid rgba(255,255,255,0.30);">Browse All Scripts</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main><!-- /main -->
+
+<!-- ============================================================
+     FOOTER
+============================================================ -->
+<footer role="contentinfo">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:14px;">
+          <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          Objection<em>Pro</em>
+        </div>
+        <p>The professional toolkit for life insurance agents who refuse to lose a sale to an objection they weren't prepared for.</p>
+      </div>
+      <div class="footer-col">
+        <h5>Resources</h5>
+        <ul>
+          <li><a href="#objections">Objection Library</a></li>
+          <li><a href="#ai-solver">AI Solver</a></li>
+          <li><a href="#techniques">Closing Techniques</a></li>
+          <li><a href="#">Printable Cheat Sheet</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Objections</h5>
+        <ul>
+          <li><a href="#objections">Price Objections</a></li>
+          <li><a href="#objections">Delay Objections</a></li>
+          <li><a href="#objections">Trust Objections</a></li>
+          <li><a href="#objections">Need Objections</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 ObjectionPro. Built for life insurance professionals.</p>
+      <p style="font-size:0.75rem; color:rgba(255,255,255,0.3);">Not affiliated with any insurance carrier. For educational purposes.</p>
+    </div>
+  </div>
+</footer>
+
+<button id="btt" aria-label="Back to top">↑</button>
+
+<!-- ============================================================
+     JAVASCRIPT
+============================================================ -->
+<script>
+  /* ---- Navbar scroll ---- */
+  const nav = document.getElementById('nav');
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => {
+    const s = window.scrollY > 60;
+    nav.classList.toggle('scrolled', s);
+    btt.classList.toggle('show', s);
+  }, { passive: true });
+  btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---- Hamburger ---- */
+  const ham = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  ham.addEventListener('click', () => {
+    const open = ham.classList.toggle('open');
+    mobileNav.classList.toggle('open', open);
+    ham.setAttribute('aria-expanded', open);
+  });
+  document.querySelectorAll('.mob-link').forEach(l => l.addEventListener('click', () => {
+    ham.classList.remove('open');
+    mobileNav.classList.remove('open');
+    ham.setAttribute('aria-expanded', 'false');
+  }));
+
+  /* ---- Scroll reveal ---- */
+  const revealEls = document.querySelectorAll('.reveal');
+  const revObs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } });
+  }, { threshold: 0.10, rootMargin: '0px 0px -36px 0px' });
+  revealEls.forEach(el => revObs.observe(el));
+
+  /* ---- Objection card toggle ---- */
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const card = btn.closest('.obj-card');
+      const body = card.querySelector('.obj-body');
+      const isOpen = card.getAttribute('data-expanded') === 'true';
+      // Close all others
+      document.querySelectorAll('.obj-card').forEach(c => {
+        c.setAttribute('data-expanded', 'false');
+        c.querySelector('.obj-body').classList.remove('open');
+        c.querySelector('.toggle-btn').innerHTML = 'See Script <span class="toggle-icon">▼</span>';
+      });
+      if (!isOpen) {
+        card.setAttribute('data-expanded', 'true');
+        body.classList.add('open');
+        btn.innerHTML = 'Hide Script <span class="toggle-icon">▼</span>';
+      }
+    });
+  });
+
+  /* ---- Filter buttons ---- */
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.obj-card').forEach(card => {
+        const show = filter === 'all' || card.dataset.category === filter;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* ---- Copy script ---- */
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const text = target.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = '✅ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => { btn.textContent = '📋 Copy Script'; btn.classList.remove('copied'); }, 2000);
+      }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy Script'; }, 2000);
+      });
+    });
+  });
+
+  /* ---- Smooth scroll anchor links ---- */
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+
+  /* ============================================================
+     AI OBJECTION SOLVER
+  ============================================================ */
+  const chatMessages = document.getElementById('chatMessages');
+  const aiInput     = document.getElementById('aiInput');
+  const sendBtn     = document.getElementById('sendBtn');
+  const typingInd   = document.getElementById('typingIndicator');
+
+  // Auto-resize textarea
+  aiInput.addEventListener('input', () => {
+    aiInput.style.height = 'auto';
+    aiInput.style.height = Math.min(aiInput.scrollHeight, 120) + 'px';
+  });
+
+  // Quick prompts
+  document.querySelectorAll('.qp-btn').forEach(qb => {
+    qb.addEventListener('click', () => {
+      aiInput.value = qb.dataset.prompt;
+      aiInput.dispatchEvent(new Event('input'));
+      aiInput.focus();
+    });
+  });
+
+  // Send on Enter (Shift+Enter for newline)
+  aiInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); }
+  });
+  sendBtn.addEventListener('click', handleSend);
+
+  function appendMsg(role, html) {
+    const isAI   = role === 'ai';
+    const wrap   = document.createElement('div');
+    wrap.className = `chat-msg ${isAI ? 'ai' : 'user'}`;
+    wrap.innerHTML = `
+      <div class="msg-avatar ${isAI ? 'ai' : 'user'}" aria-hidden="true">${isAI ? 'AI' : 'You'}</div>
+      <div class="msg-bubble ${isAI ? 'ai' : 'user'}">${html}</div>
+    `;
+    chatMessages.appendChild(wrap);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  function setTyping(show) {
+    typingInd.classList.toggle('show', show);
+    sendBtn.disabled = show;
+    if (show) chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  async function handleSend() {
+    const text = aiInput.value.trim();
+    if (!text) return;
+    appendMsg('user', escapeHtml(text));
+    aiInput.value = '';
+    aiInput.style.height = 'auto';
+    setTyping(true);
+
+    // Build the system + user prompt for life insurance objection solving
+    const systemPrompt = `You are ObjectionPro, an expert life insurance sales trainer with 20+ years of experience specializing in whole life insurance. Your sole job is to help insurance agents handle objections and guide clients toward whole life policies.
+
+Your philosophy: Whole life insurance is the superior long-term product for most families. It is permanent, builds guaranteed cash value, is tax-advantaged, market-proof, and creates a lasting financial legacy. When relevant, always position whole life as the smart, long-term choice over term insurance.
+
+Key whole life talking points to weave in when appropriate:
+- Cash value grows tax-deferred and can be borrowed tax-free
+- Premiums are guaranteed and never increase
+- Coverage never expires — it's permanent protection
+- 97% of term policies lapse without paying a death benefit
+- Whole life is a financial ASSET, not just an expense
+- It's the "safe money" floor of any solid financial plan
+- Can fund retirement, college, or emergencies through policy loans
+
+When given a client objection, respond with:
+1. A brief empathy acknowledgment (1 sentence)
+2. A word-for-word rebuttal script (clearly marked, 3-5 sentences) — steer toward whole life where appropriate
+3. A pro tip for delivery (1-2 sentences)
+4. One closing follow-up question
+
+Format your response in HTML using <strong> for emphasis. Keep it practical, conversational, and field-ready. Never be preachy. Focus on what closes the sale on a whole life policy.`;
+
+    const userPrompt = `Life insurance agent needs help with this client objection: "${text}"
+
+Provide a professional rebuttal script they can use immediately.`;
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: systemPrompt,
+          messages: [{ role: 'user', content: userPrompt }]
+        })
+      });
+
+      const data = await res.json();
+      setTyping(false);
+
+      if (data.content && data.content[0] && data.content[0].text) {
+        const rawText = data.content[0].text;
+        // Convert newlines to <br> and render
+        const formatted = rawText
+          .replace(/\n\n/g, '<br><br>')
+          .replace(/\n/g, '<br>')
+          .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+          .replace(/\*(.*?)\*/g, '<em>$1</em>');
+        appendMsg('ai', formatted);
+      } else {
+        appendMsg('ai', '⚠️ I had trouble generating a response. Please try again or rephrase the objection.');
+      }
+    } catch (err) {
+      setTyping(false);
+      console.error('AI error:', err);
+      // Fallback: generate a helpful local response
+      const fallback = generateFallbackResponse(text);
+      appendMsg('ai', fallback);
+    }
+  }
+
+  function escapeHtml(str) {
+    return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // Fallback response generator for when API is unavailable
+  function generateFallbackResponse(objection) {
+    const lower = objection.toLowerCase();
+    let response = '';
+
+    if (lower.includes('afford') || lower.includes('expensive') || lower.includes('cost') || lower.includes('price')) {
+      response = `<strong>Great — this is a price objection, and it's the perfect opening to reframe whole life as an asset.</strong><br><br>
+        <strong>Try this script:</strong> "I completely understand the sticker shock at first. But here's a different way to look at it: with whole life, every premium you pay builds cash value that belongs to you. It's not an expense — it's like a savings account that also protects your family. Compare that to term, where 97% of policies expire without ever paying a cent. Which feels more affordable: paying for something that builds real wealth, or paying for something that almost certainly pays nothing back?"<br><br>
+        <strong>💡 Pro Tip:</strong> Shift from "cost" to "value." Pull up the cash value illustration at year 10, 20, and retirement age. When clients see the numbers, the premium feels like a deposit, not a bill.<br><br>
+        <strong>Follow-up:</strong> "If I could show you a policy where your premium builds an asset you can actually use while you're alive, would that change how you think about the cost?"`;
+    } else if (lower.includes('term') || lower.includes('cheaper') || lower.includes('dave ramsey') || lower.includes('invest the difference')) {
+      response = `<strong>This is the classic term vs. whole life debate — and whole life wins when you show the full picture.</strong><br><br>
+        <strong>Try this script:</strong> "I hear that a lot, and I respect that you've done research. Here's the part most people miss: 97% of term policies lapse without ever paying a benefit. You pay for 20 years and get nothing back. Whole life is permanent — it can never lapse, the premium never changes, and the cash value grows every single year, guaranteed, regardless of what the market does. It's not just protection — it's a financial asset. Your 401k can lose 40% in a crash; your whole life policy cannot drop a single dollar."<br><br>
+        <strong>💡 Pro Tip:</strong> Use the "3-bucket" framework — market money (stocks/401k), safe money (whole life), and liquid money (savings). Whole life is the guaranteed floor. This reframes the product as complementary, not competing.<br><br>
+        <strong>Follow-up:</strong> "Can I show you what the cash value looks like at your retirement age? I think the numbers will surprise you."`;
+    } else if (lower.includes('think') || lower.includes('later') || lower.includes('wait')) {
+      response = `<strong>This is a delay/stall objection — your most important move is to isolate the real concern.</strong><br><br>
+        <strong>Try this script:</strong> "Of course — I want you to feel fully confident. Can I ask: is there a specific part you're still unsure about, or is it mainly the timing? The reason I ask is that every day without coverage is a risk your family is carrying. I want to make sure I haven't left any questions on the table. What would need to be true for you to feel ready today?"<br><br>
+        <strong>💡 Pro Tip:</strong> Never accept "I'll think about it" as a complete answer. Always probe for the underlying objection — price, trust, or need.<br><br>
+        <strong>Follow-up:</strong> "What's the one thing that would make this an easy yes for you?"`;
+    } else if (lower.includes('spouse') || lower.includes('wife') || lower.includes('husband') || lower.includes('partner')) {
+      response = `<strong>Spouse/partner objection — get them in the room immediately.</strong><br><br>
+        <strong>Try this script:</strong> "That makes complete sense — this is exactly the kind of decision that should be made together. Can we schedule a 20-minute call this week with both of you? I want to make sure your partner has all the information and has a chance to ask questions directly. What time works for both of you — morning or afternoon?"<br><br>
+        <strong>💡 Pro Tip:</strong> NEVER let this meeting end without scheduling the three-way conversation. The spouse who says no in a hallway conversation is often a yes when they hear the full presentation.<br><br>
+        <strong>Follow-up:</strong> "Would Thursday or Friday work better for a quick 20-minute call with both of you?"`;
+    } else {
+      response = `<strong>Here's a framework for handling this objection:</strong><br><br>
+        <strong>Step 1 — Acknowledge:</strong> "I hear you, and that's a really fair point."<br><br>
+        <strong>Step 2 — Clarify:</strong> "Just so I understand — is your main concern [restate their objection in your own words]? Or is there something else underneath that?"<br><br>
+        <strong>Step 3 — Reframe:</strong> "Here's how I think about it: the cost of <em>not</em> having coverage is almost always greater than the cost of having it. The question is really about what matters most to you."<br><br>
+        <strong>Step 4 — Ask for the next step:</strong> "What would need to happen for you to feel confident moving forward today?"<br><br>
+        <strong>💡 Pro Tip:</strong> For unique objections, use the Feel-Felt-Found framework: "I understand how you <strong>feel</strong>. Many of my clients have <strong>felt</strong> the same way. What they <strong>found</strong> was…"`;
+    }
+
+    return response;
+  }
+</script>
+
+</body>
+</html>
